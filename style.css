@@ -1,0 +1,374 @@
+/* =========================================
+   1. RESET & DESIGN TOKENS
+   ========================================= */
+:root {
+  --font-display: 'Syne', sans-serif;
+  --font-sans: 'Space Grotesk', sans-serif;
+  --text-primary: #f8f8fa;
+  --text-muted: rgba(248, 248, 250, 0.72);
+  --text-desc: rgba(248, 248, 250, 0.86);
+  --border-subtle: rgba(255, 255, 255, 0.16);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  background-color: #070709;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   2. SUBTLE FILM GRAIN OVERLAY
+   ========================================= */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* =========================================
+   3. STAGE & PERSISTENT HEADER
+   ========================================= */
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.album-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* =========================================
+   4. SCROLL-SNAP TRACKLIST CONTAINER
+   ========================================= */
+.album-container {
+  height: 100%;
+  width: 100%;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.album-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================
+   5. INDIVIDUAL SONG SLIDES
+   ========================================= */
+.track {
+  height: 100%;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 1.75rem 2.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ambient-glow {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.track-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* =========================================
+   6. CONSISTENT ALBUM COVER (PHOTO 1)
+   ========================================= */
+.album-cover {
+  width: clamp(135px, 34vw, 175px);
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  background: rgba(255, 255, 255, 0.06);
+  margin-bottom: 1.25rem;
+}
+
+.album-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================
+   7. VARIED TILTED SIDE PHOTO (PHOTO 2)
+   ========================================= */
+.side-photo {
+  position: absolute;
+  z-index: 1;
+  width: clamp(88px, 24vw, 118px);
+  aspect-ratio: 3 / 4;
+  padding: 5px 5px 16px 5px;
+  background: rgba(245, 245, 247, 0.92);
+  border-radius: 6px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+  opacity: 0.85;
+  pointer-events: none;
+  transition: transform 0.3s ease;
+}
+
+.side-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  display: block;
+  background: #1c1c22;
+}
+
+/* 5 Varied Placements & Angles */
+.tilt-top-right {
+  top: 10%;
+  right: -14px;
+  transform: rotate(11deg);
+}
+
+.tilt-bottom-left {
+  bottom: 7%;
+  left: -14px;
+  transform: rotate(-10deg);
+}
+
+.tilt-mid-right {
+  top: 24%;
+  right: -18px;
+  transform: rotate(15deg);
+}
+
+.tilt-top-left {
+  top: 11%;
+  left: -14px;
+  transform: rotate(-12deg);
+}
+
+.tilt-bottom-right {
+  bottom: 7%;
+  right: -14px;
+  transform: rotate(9deg);
+}
+
+/* =========================================
+   8. 17 CURATED SLIDE COLOR PALETTES
+   ========================================= */
+#intro { background: linear-gradient(160deg, #0b0b0e 0%, #1c1c24 100%); }
+#intro .ambient-glow { background: #a1a1aa; opacity: 0.3; }
+
+#track-1 { background: linear-gradient(160deg, #0b0d17 0%, #141b33 100%); }
+#track-1 .ambient-glow { background: #4f46e5; }
+
+#track-2 { background: linear-gradient(160deg, #14090d 0%, #2b0f19 100%); }
+#track-2 .ambient-glow { background: #e11d48; }
+
+#track-3 { background: linear-gradient(160deg, #071312 0%, #0f2926 100%); }
+#track-3 .ambient-glow { background: #10b981; }
+
+#track-4 { background: linear-gradient(160deg, #14100a 0%, #291e11 100%); }
+#track-4 .ambient-glow { background: #f59e0b; }
+
+#track-5 { background: linear-gradient(160deg, #100b1a 0%, #231538 100%); }
+#track-5 .ambient-glow { background: #8b5cf6; }
+
+#track-6 { background: linear-gradient(160deg, #071217 0%, #0d2733 100%); }
+#track-6 .ambient-glow { background: #06b6d4; }
+
+#track-7 { background: linear-gradient(160deg, #170d09 0%, #301810 100%); }
+#track-7 .ambient-glow { background: #ea580c; }
+
+#track-8 { background: linear-gradient(160deg, #080f1c 0%, #10203d 100%); }
+#track-8 .ambient-glow { background: #2563eb; }
+
+#track-9 { background: linear-gradient(160deg, #160914 0%, #2e1129 100%); }
+#track-9 .ambient-glow { background: #db2777; }
+
+#track-10 { background: linear-gradient(160deg, #0b140d 0%, #172b1b 100%); }
+#track-10 .ambient-glow { background: #22c55e; }
+
+#track-11 { background: linear-gradient(160deg, #141108 0%, #2b230f 100%); }
+#track-11 .ambient-glow { background: #eab308; }
+
+#track-12 { background: linear-gradient(160deg, #120917 0%, #261230 100%); }
+#track-12 .ambient-glow { background: #a855f7; }
+
+#track-13 { background: linear-gradient(160deg, #071414 0%, #0e2b2b 100%); }
+#track-13 .ambient-glow { background: #14b8a6; }
+
+#track-14 { background: linear-gradient(160deg, #170909 0%, #301111 100%); }
+#track-14 .ambient-glow { background: #ef4444; }
+
+#track-15 { background: linear-gradient(160deg, #0a0e17 0%, #151e30 100%); }
+#track-15 .ambient-glow { background: #6366f1; }
+
+#outro { background: linear-gradient(160deg, #0c0c10 0%, #1d1d26 100%); }
+#outro .ambient-glow { background: #e4e4e7; opacity: 0.28; }
+
+/* =========================================
+   9. TYPOGRAPHY, DESCRIPTION & BUTTONS
+   ========================================= */
+.track-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  margin-bottom: 1.15rem;
+}
+
+.track-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 6.5vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 0.45rem;
+}
+
+.track-artist {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.divider {
+  width: 32px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.28);
+  margin: 0.95rem 0;
+  border-radius: 2px;
+}
+
+.track-description {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-desc);
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  width: 100%;
+}
+
+.back-top-btn {
+  margin-top: 1.75rem;
+  display: inline-block;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  padding: 0.75rem 1.4rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.back-top-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.back-top-btn:active {
+  transform: scale(0.96);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 1.75rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.65;
+  animation: floatHint 2.2s ease-in-out infinite;
+}
+
+@keyframes floatHint {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+/* =========================================
+   10. LAPTOP / DESKTOP PRESENTATION
+   ========================================= */
+@media (min-width: 640px) {
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at 50% 0%, #1a1829 0%, #050507 80%);
+  }
+
+  .stage {
+    width: 100%;
+    max-width: 440px;
+    height: min(860px, 92dvh);
+    border-radius: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 30px 90px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  .album-cover {
+    width: 165px;
+  }
+}
