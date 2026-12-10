@@ -121,7 +121,28 @@ html, body {
 }
 
 /* =========================================
-   6. CONSISTENT ALBUM COVER (PHOTO 1)
+   6. CENTRALIZED INTRO & OUTRO PHOTO
+   ========================================= */
+.featured-photo {
+  width: clamp(160px, 44vw, 210px);
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
+  background: rgba(255, 255, 255, 0.06);
+  margin-bottom: 1.35rem;
+}
+
+.featured-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================
+   7. CONSISTENT ALBUM COVER (extra-01..15)
    ========================================= */
 .album-cover {
   width: clamp(135px, 34vw, 175px);
@@ -142,18 +163,18 @@ html, body {
 }
 
 /* =========================================
-   7. VARIED TILTED SIDE PHOTO (PHOTO 2)
+   8. VARIED TILTED SNAPSHOTS
    ========================================= */
 .side-photo {
   position: absolute;
   z-index: 1;
-  width: clamp(88px, 24vw, 118px);
+  width: clamp(108px, 28vw, 142px);
   aspect-ratio: 3 / 4;
   padding: 5px 5px 16px 5px;
   background: rgba(245, 245, 247, 0.92);
   border-radius: 6px;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
-  opacity: 0.85;
+  opacity: 0.9;
   pointer-events: none;
   transition: transform 0.3s ease;
 }
@@ -167,93 +188,220 @@ html, body {
   background: #1c1c22;
 }
 
-/* 5 Varied Placements & Angles */
+/* Borderless Cutout Modifier */
+.side-photo.no-border {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  opacity: 0.95;
+}
+
+.side-photo.no-border img {
+  background: transparent;
+  object-fit: contain;
+  border-radius: 10px;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+}
+
+/* Balanced Opposite-Corner Placements */
 .tilt-top-right {
-  top: 10%;
-  right: -14px;
-  transform: rotate(11deg);
+  top: 8.5%;
+  right: -10px;
+  transform: rotate(10deg);
 }
 
 .tilt-bottom-left {
-  bottom: 7%;
-  left: -14px;
-  transform: rotate(-10deg);
+  bottom: 4.5%;
+  left: -10px;
+  transform: rotate(-9deg);
 }
 
 .tilt-mid-right {
-  top: 24%;
-  right: -18px;
-  transform: rotate(15deg);
+  top: 20%;
+  right: -12px;
+  transform: rotate(13deg);
 }
 
 .tilt-top-left {
-  top: 11%;
-  left: -14px;
-  transform: rotate(-12deg);
+  top: 9%;
+  left: -10px;
+  transform: rotate(-11deg);
 }
 
 .tilt-bottom-right {
-  bottom: 7%;
-  right: -14px;
+  bottom: 4.5%;
+  right: -10px;
+  transform: rotate(8deg);
+}
+
+/* 4-photo layout for Track 03 (Demolition) */
+#track-3 .side-photo {
+  width: clamp(86px, 22vw, 112px);
+  padding: 4px 4px 14px 4px;
+}
+
+#track-3 .side-photo.no-border {
+  padding: 0;
+}
+
+#track-3 .tilt-top-right {
+  top: 8%;
+  right: -12px;
+  transform: rotate(11deg);
+  z-index: 2;
+}
+
+#track-3 .tilt-upper-left {
+  top: 10%;
+  left: -12px;
+  transform: rotate(-11deg);
+  z-index: 1;
+}
+
+#track-3 .tilt-lower-right {
+  bottom: 18%;
+  right: -12px;
   transform: rotate(9deg);
+  z-index: 1;
+}
+
+#track-3 .tilt-bottom-left {
+  bottom: 5%;
+  left: -10px;
+  transform: rotate(-9deg);
+  z-index: 2;
+}
+
+/* Compact & layered side photos specifically for Track 09's 7-photo layout */
+#track-9 .side-photo {
+  width: clamp(74px, 19vw, 96px);
+  padding: 4px 4px 12px 4px;
+  opacity: 0.88;
+}
+
+#track-9 .tilt-top-right {
+  top: 7.5%;
+  right: -12px;
+  transform: rotate(11deg);
+  z-index: 1;
+}
+
+#track-9 .tilt-upper-left {
+  top: 9%;
+  left: -12px;
+  transform: rotate(-12deg);
+  z-index: 1;
+}
+
+#track-9 .tilt-mid-right {
+  top: 34%;
+  right: -14px;
+  transform: rotate(14deg);
+  z-index: 2;
+}
+
+#track-9 .tilt-mid-left {
+  top: 38%;
+  left: -14px;
+  transform: rotate(-9deg);
+  z-index: 2;
+}
+
+#track-9 .tilt-lower-right {
+  bottom: 24%;
+  right: -12px;
+  transform: rotate(-8deg);
+  z-index: 1;
+}
+
+#track-9 .tilt-bottom-left {
+  bottom: 5%;
+  left: -10px;
+  transform: rotate(-11deg);
+  z-index: 2;
+}
+
+#track-9 .tilt-bottom-right {
+  bottom: 5%;
+  right: -10px;
+  transform: rotate(10deg);
+  z-index: 2;
 }
 
 /* =========================================
-   8. 17 CURATED SLIDE COLOR PALETTES
+   9. 17 CURATED SLIDE COLOR PALETTES
    ========================================= */
+/* Intro: Silver Obsidian */
 #intro { background: linear-gradient(160deg, #0b0b0e 0%, #1c1c24 100%); }
 #intro .ambient-glow { background: #a1a1aa; opacity: 0.3; }
 
-#track-1 { background: linear-gradient(160deg, #0b0d17 0%, #141b33 100%); }
-#track-1 .ambient-glow { background: #4f46e5; }
+/* Track 01 (Miffed It): Burnt Terracotta (Selfless's color) */
+#track-1 { background: linear-gradient(160deg, #170d09 0%, #301810 100%); }
+#track-1 .ambient-glow { background: #ea580c; }
 
-#track-2 { background: linear-gradient(160deg, #14090d 0%, #2b0f19 100%); }
-#track-2 .ambient-glow { background: #e11d48; }
+/* Track 02 (Cameron Winter): Royal Violet (Interpol's color) */
+#track-2 { background: linear-gradient(160deg, #100b1a 0%, #231538 100%); }
+#track-2 .ambient-glow { background: #8b5cf6; }
 
-#track-3 { background: linear-gradient(160deg, #071312 0%, #0f2926 100%); }
-#track-3 .ambient-glow { background: #10b981; }
+/* Track 03 (Demolition): Deep Cyan Blue (Mitski's color) */
+#track-3 { background: linear-gradient(160deg, #071217 0%, #0d2733 100%); }
+#track-3 .ambient-glow { background: #06b6d4; }
 
-#track-4 { background: linear-gradient(160deg, #14100a 0%, #291e11 100%); }
-#track-4 .ambient-glow { background: #f59e0b; }
+/* Track 04 (Panchiko): Emerald Green (Fontaines' color) */
+#track-4 { background: linear-gradient(160deg, #071312 0%, #0f2926 100%); }
+#track-4 .ambient-glow { background: #10b981; }
 
-#track-5 { background: linear-gradient(160deg, #100b1a 0%, #231538 100%); }
-#track-5 .ambient-glow { background: #8b5cf6; }
+/* Track 05 (NYC): Crimson Red (Cameron's color) */
+#track-5 { background: linear-gradient(160deg, #14090d 0%, #2b0f19 100%); }
+#track-5 .ambient-glow { background: #e11d48; }
 
-#track-6 { background: linear-gradient(160deg, #071217 0%, #0d2733 100%); }
-#track-6 .ambient-glow { background: #06b6d4; }
+/* Track 06 (Mitski): Warm Amber Beige (Panchiko's color) */
+#track-6 { background: linear-gradient(160deg, #14100a 0%, #291e11 100%); }
+#track-6 .ambient-glow { background: #f59e0b; }
 
+/* Track 07 (Selfless): Burnt Terracotta */
 #track-7 { background: linear-gradient(160deg, #170d09 0%, #301810 100%); }
 #track-7 .ambient-glow { background: #ea580c; }
 
-#track-8 { background: linear-gradient(160deg, #080f1c 0%, #10203d 100%); }
-#track-8 .ambient-glow { background: #2563eb; }
+/* Track 08 (Phoebe Bridgers): Deep Cyan Blue (Mitski's color) */
+#track-8 { background: linear-gradient(160deg, #071217 0%, #0d2733 100%); }
+#track-8 .ambient-glow { background: #06b6d4; }
 
-#track-9 { background: linear-gradient(160deg, #160914 0%, #2e1129 100%); }
-#track-9 .ambient-glow { background: #db2777; }
+/* Track 09 (Audrey Hobert): Warm Amber Beige (Panchiko's color) */
+#track-9 { background: linear-gradient(160deg, #14100a 0%, #291e11 100%); }
+#track-9 .ambient-glow { background: #f59e0b; }
 
+/* Track 10 (The Stone Roses): Forest Moss */
 #track-10 { background: linear-gradient(160deg, #0b140d 0%, #172b1b 100%); }
 #track-10 .ambient-glow { background: #22c55e; }
 
+/* Track 11 (The Waterboys): Molten Gold */
 #track-11 { background: linear-gradient(160deg, #141108 0%, #2b230f 100%); }
 #track-11 .ambient-glow { background: #eab308; }
 
+/* Track 12 (George Harrison): Plum Shadow */
 #track-12 { background: linear-gradient(160deg, #120917 0%, #261230 100%); }
 #track-12 .ambient-glow { background: #a855f7; }
 
+/* Track 13 (Bob Desper): Arctic Teal */
 #track-13 { background: linear-gradient(160deg, #071414 0%, #0e2b2b 100%); }
 #track-13 .ambient-glow { background: #14b8a6; }
 
+/* Track 14 (Neil Young): Scarlet Ember */
 #track-14 { background: linear-gradient(160deg, #170909 0%, #301111 100%); }
 #track-14 .ambient-glow { background: #ef4444; }
 
+/* Track 15 (Radiohead): Twilight Slate */
 #track-15 { background: linear-gradient(160deg, #0a0e17 0%, #151e30 100%); }
 #track-15 .ambient-glow { background: #6366f1; }
 
+/* Outro: Pearl Dusk */
 #outro { background: linear-gradient(160deg, #0c0c10 0%, #1d1d26 100%); }
 #outro .ambient-glow { background: #e4e4e7; opacity: 0.28; }
 
 /* =========================================
-   9. TYPOGRAPHY, DESCRIPTION & BUTTONS
+   10. TYPOGRAPHY, DESCRIPTION & BUTTONS
    ========================================= */
 .track-badge {
   font-size: 0.68rem;
@@ -307,7 +455,7 @@ html, body {
 }
 
 .back-top-btn {
-  margin-top: 1.75rem;
+  margin-top: 1.5rem;
   display: inline-block;
   text-decoration: none;
   font-size: 0.75rem;
@@ -347,7 +495,7 @@ html, body {
 }
 
 /* =========================================
-   10. LAPTOP / DESKTOP PRESENTATION
+   11. LAPTOP / DESKTOP PRESENTATION
    ========================================= */
 @media (min-width: 640px) {
   body {
@@ -370,5 +518,9 @@ html, body {
 
   .album-cover {
     width: 165px;
+  }
+
+  .featured-photo {
+    width: 195px;
   }
 }
